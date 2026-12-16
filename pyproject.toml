@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fuel-route-api"
+version = "1.0.0"
+description = "Cost-optimal fuel stops along a US driving route"
+requires-python = ">=3.13,<3.16"
+dependencies = [
+  "django-computedfields==0.3.6",
+  "Django==6.1.4",
+  "djangorestframework==3.18.3",
+  "drf-spectacular==0.30.0",
+  "gunicorn==23.0.0",
+  "httpx==0.28.1",
+  "jsonschema==4.26.0",
+  "psycopg[binary]==3.3.10",
+  "python-dotenv==1.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.0.2",
+  "pytest-django==4.11.1",
+  "pytest-cov==7.0.0",
+  "pydocstyle==6.3.0",
+  "ruff==0.14.10",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["config", "fuel_routes"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*.py" = ["RUF012"]
+"*/models.py" = ["RUF012"]
+
+[tool.pydocstyle]
+convention = "google"
+match-dir = "^(?!migrations$|__pycache__$).*"
